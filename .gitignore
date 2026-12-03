@@ -7,6 +7,7 @@ original-assets/
 scripts/
 .interaction-skills/
 .asset-contact.jpg
+.vercel-protection.json
 .env*
 !.env.example
 *.log
