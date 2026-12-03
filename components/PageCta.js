@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function PageCta({title='Come as you are.',text='Tell us what you are looking for. We will personally help you plan your time by the sea.'}){return <section className="closing-cta section-space"><img className="closing-bg" src="/images/home-1.webp" alt=""/><div className="closing-shade"/><div className="closing-cta-content" data-reveal><div><h2>{title}</h2><p>{text}</p></div><Link href="/booking" prefetch={false} className="button button-light">Plan your stay <span>↗</span></Link></div></section>}

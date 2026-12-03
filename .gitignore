@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.vercel/
+docs/
+source-assets/
+original-assets/
+scripts/
+.interaction-skills/
+.asset-contact.jpg
+.env*
+!.env.example
+*.log

@@ -1,0 +1,8 @@
+'use client';
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import { useGSAP } from '@gsap/react';
+gsap.registerPlugin(ScrollTrigger,SplitText,useGSAP);
+export default function PageMotion({children}){const root=useRef(null);useGSAP(()=>{const mm=gsap.matchMedia();mm.add('(prefers-reduced-motion: no-preference)',()=>{const title=root.current.querySelector('[data-page-title]');if(title){const split=SplitText.create(title,{type:'lines',mask:'lines',autoSplit:true});gsap.from(split.lines,{yPercent:110,duration:.85,stagger:.1,ease:'power3.out'})}gsap.from('[data-heading-support]',{y:22,autoAlpha:0,duration:.7,stagger:.1,ease:'power3.out',delay:.2});gsap.utils.toArray('[data-image-reveal]').forEach(el=>{const from='inset(3%)';gsap.fromTo(el,{clipPath:from},{clipPath:'inset(0%)',duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 84%',once:true}})});gsap.utils.toArray('[data-stagger]').forEach(group=>{gsap.from(group.children,{y:22,autoAlpha:0,duration:.55,stagger:.08,ease:'power2.out',scrollTrigger:{trigger:group,start:'top 82%',once:true}})});gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.from(el,{y:28,autoAlpha:0,duration:.75,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 82%',once:true}}))});mm.add('(min-width:801px) and (prefers-reduced-motion: no-preference)',()=>{gsap.utils.toArray('[data-parallax]').forEach(el=>gsap.fromTo(el,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:.7}}))});return()=>mm.revert()},{scope:root});return <div ref={root} className="unique-page">{children}</div>}

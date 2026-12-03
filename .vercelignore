@@ -1,0 +1,8 @@
+docs/
+source-assets/
+original-assets/
+scripts/
+.interaction-skills/
+*.log
+.env*
+.vercel/

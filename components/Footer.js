@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Footer(){return <footer className="site-footer"><Link href="/" prefetch={false} className="footer-brand">BALI MANDALA</Link><p>Pantai Bondalem · Tejakula · Bali</p><div><Link href="/booking" prefetch={false}>Contact</Link><a href="mailto:mandala@balimandala.com">Email</a><a href="tel:+623623428508">Call</a></div><small>© {new Date().getFullYear()} Bali Mandala</small></footer>}

@@ -1,0 +1,8 @@
+'use client';
+import { useState } from 'react';
+export default function BookingForm(){
+ const [sent,setSent]=useState(false);
+ function submit(e){e.preventDefault();setSent(true)}
+ if(sent)return <div className="form-success" role="status"><span>✓</span><h2>Your enquiry is ready.</h2><p>This preview does not send messages. Please email <a href="mailto:mandala@balimandala.com">mandala@balimandala.com</a> to complete your enquiry.</p><button className="text-link" onClick={()=>setSent(false)}>Edit your enquiry ↗</button></div>;
+ return <form className="booking-form" onSubmit={submit}><div className="form-grid"><label>Full name<input name="name" autoComplete="name" required placeholder="Your name"/></label><label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@email.com"/></label><label>Arrival<input name="arrival" type="date"/></label><label>Departure<input name="departure" type="date"/></label><label>Guests<select name="guests" defaultValue="2"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="group">5+ / retreat group</option></select></label><label>Interested in<select name="interest" defaultValue="stay"><option value="stay">A relaxing stay</option><option value="yoga">Yoga & meditation</option><option value="wellness">Wellness & spa</option><option value="retreat">Hosting a retreat</option></select></label></div><label>What would make this stay special?<textarea name="message" required rows="4" placeholder="Tell us a little about your plans"/></label><button className="button button-dark" type="submit">Prepare enquiry <span>↗</span></button></form>
+}
